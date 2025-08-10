@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Portal</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body { font-family: Arial; margin: 0; background: #f4f4f4; }
+    nav { background: #3a0412; padding: 10px; display: flex; justify-content: space-around; }
+    nav a { color: white; text-decoration: none; font-weight: bold; padding: 8px 15px; }
+    nav a:hover { background: #183b82; border-radius: 5px; }
+    section { display: none; padding: 20px; }
+    section.active { display: block; }
+    h2 { color: #333; }
+    .form-box, .question { background: white; padding: 10px; margin: 10px 0; border-radius: 8px; }
+    .btn { padding: 8px 15px; background: #333; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    .btn:hover { background: #5f5cce; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    table, th, td { border: 1px solid #ccc; text-align: center; padding: 8px; }
+    .correct { background: #c8e6c9; }
+    .wrong { background: #ffcdd2; }
+    .error-msg { color: red; font-size: 0.9em; margin-top: 3px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<nav>
+    <button type="button" class="btn btn-danger" onclick="showPage('home')">Home</button>
+    <button type="button" class="btn btn-danger" onclick="showPage('login')">Login</button>
+    <button type="button" class="btn btn-danger" onclick="showPage('register')">Registration</button>
+    <button type="button" class="btn btn-danger" onclick="showPage('test')">Test</button>
+    <button type="button" class="btn btn-danger" onclick="showPage('results')">Results</button>
+</nav>
+
+<!-- Home -->
+<section id="home" class="active">
+    <h2>Welcome to Student Portal</h2>
+    <img src="D:\tejuu\mini\aitam.jpeg" width="100" alt="Image 1">
+    <br>  </br>
+
+     <h3>CSD Vision</h3>
+    <p>To become a pioneer in providing high quality education and research in the area of computer science and engineering.</p>
+    <br> </br>
+
+    <h3>CSD Mission</h3>
+    <ul>
+        <li>Enrich society and advance computer science and engineering by preparing graduates with the knowledge, ability, and skill to become innovators and leaders who are able to contribute to the aspirations of the country and society.</li>
+        <li>Benefit humanity through research, creativity, problem solving, and application development.</li>
+        <li>Share knowledge and expertise to benefit the country, the region, and beyond while inspiring people to engage in computing fields.</li>
+    </ul>
+    <br> </br>
+
+    <h3>CSD Program Educational Objectives (PEOs)</h3>
+    <ul>
+        <li><strong>PEO1:</strong> Be employed as a practicing engineer in fields such as design, development, testing and research or undertake higher studies.</li>
+        <li><strong>PEO2:</strong> Engage in lifelong self-directed learning, a capacity that is vital for success in today’s global and rapidly changing engineering environment.</li>
+        <li><strong>PEO3:</strong> Create new methods/processes to meet the society needs with their knowledge.</li>
+        <li><strong>PEO4:</strong> Conduct themselves as ethical and responsible professionals with good communication skills and demonstrate leadership skills.</li>
+    </ul>
+    <br> </br>
+
+    <h3>CSD Program Outcomes (POs)</h3>
+    <ul>
+        <li><strong>Engineering Knowledge:</strong> Apply the knowledge of mathematics, science, engineering fundamentals, and an engineering specialization to the solution of complex engineering problems.</li>
+        <li><strong>Problem Analysis:</strong> Identify, formulate, review research literature, and analyze complex engineering problems...</li>
+        <li><strong>Design/Development of Solutions:</strong> Design solutions for complex engineering problems...</li>
+        <li><strong>Conduct Investigations of Complex Problems:</strong> Use research-based knowledge...</li>
+        <li><strong>Modern Tool Usage:</strong> Create, select, and apply appropriate techniques...</li>
+        <li><strong>The Engineer and Society:</strong> Apply reasoning informed by the contextual knowledge...</li>
+        <li><strong>Environment and Sustainability:</strong> Understand the impact of professional engineering solutions...</li>
+        <li><strong>Ethics:</strong> Apply ethical principles and commit to professional ethics...</li>
+        <li><strong>Individual and Team Work:</strong> Function effectively as an individual and as a member or leader in teams...</li>
+        <li><strong>Communication:</strong> Communicate effectively on complex engineering activities...</li>
+        <li><strong>Project Management and Finance:</strong> Demonstrate knowledge and understanding of engineering and management principles...</li>
+        <li><strong>Life-long Learning:</strong> Recognize the need for, and have the preparation and ability to engage in lifelong learning...</li>
+    </ul>
+    <br> </br>
+
+    <h3>CSD Program Specific Outcomes (PSOs)</h3>
+    <ul>
+        <li><strong>PSO1:</strong> Apply mathematical foundations, algorithmic principles, and theoretical computer science in the modeling and design of computer-based systems...</li>
+        <li><strong>PSO2:</strong> Demonstrate understanding of the principles and working of hardware and software aspects of computer systems.</li>
+        <li><strong>PSO3:</strong> Use knowledge in various domains to identify research gaps and hence provide solutions to new ideas and innovations.</li>
+    </ul>
+</section>
+
+</section>
+
+
+<!-- Login -->
+<section id="login">
+    <h2>Login</h2>
+    <div class="form-box">
+        <label>Student Login Number:</label><br>
+        <input type="text" id="studentLogin"><br>
+        <div id="studentLoginError" class="error-msg"></div>
+
+        <label>Administrator Login Number:</label><br>
+        <input type="text" id="adminLogin"><br>
+        <div id="adminLoginError" class="error-msg"></div>
+
+        <button class="btn" onclick="loginUser()">Login</button>
+    </div>
+</section>
+
+<!-- Registration -->
+<section id="register">
+    <h2>Registration</h2>
+    <div class="form-box">
+        <label>Name:</label><br>
+        <input type="text" id="regName"><br><br>
+        <label>Email:</label><br>
+        <input type="email" id="regEmail"><br><br>
+        <label>Roll Number:</label><br>
+        <input type="text" id="regRoll"><br><br>
+        <button class="btn" onclick="registerUser()">Register</button>
+    </div>
+</section>
+
+<!-- Test -->
+<section id="test">
+    <h2>Test Page</h2>
+    <div id="testDetails" class="form-box">
+
+        <label>Course Name:</label><br>
+        <input type="text" id="courseName"><br>
+        <div id="courseNameError" class="error-msg"></div>
+
+        <label>Roll Number:</label><br>
+        <input type="text" id="rollNumber"><br>
+        <div id="rollNumberError" class="error-msg"></div>
+
+        <label>Year:</label><br>
+        <input type="text" id="year"><br>
+        <div id="yearError" class="error-msg"></div>
+
+        <label>Semester:</label><br>
+        <input type="text" id="semester"><br>
+        <div id="semesterError" class="error-msg"></div>
+
+        <label>Registration Number:</label><br>
+        <input type="text" id="regNumber"><br>
+        <div id="regNumberError" class="error-msg"></div>
+
+        <button class="btn" onclick="startTest()">Start Test</button>
+    </div>
+
+    <form id="quizForm" style="display:none;">
+        <div id="questions-container"></div>
+        <button type="button" class="btn" onclick="checkQuiz()">Submit Test</button>
+    </form>
+    <p id="quizResult"></p>
+</section>
+
+<!-- Results -->
+<section id="results">
+    <h2>Results Page</h2>
+    <label>Enter Roll Number:</label>
+    <input type="text" id="rollInput"><br>
+    <div id="rollInputError" class="error-msg"></div>
+    <button class="btn" onclick="showResult()">Get Result</button>
+
+    <table id="resultTable" style="display:none;">
+        <tr><th>S.No</th><th>Course Code</th><th>Course Name</th><th>Grade Point</th><th>Credits</th></tr>
+        <tr><td>1</td><td>CS101</td><td>Python</td><td>9</td><td>3</td></tr>
+        <tr><td>2</td><td>CS102</td><td>Data Science</td><td>8</td><td>4</td></tr>
+        <tr><td>3</td><td>CS103</td><td>Machine Learning</td><td>9</td><td>3</td></tr>
+        <tr><td>4</td><td>CS104</td><td>Deep Learning</td><td>10</td><td>3</td></tr>
+        <tr><td>5</td><td>CS105</td><td>Computer Vision</td><td>8</td><td>3</td></tr>
+        <tr><td>6</td><td>CS106</td><td>Natural Language Processing</td><td>9</td><td>3</td></tr>
+        <tr><td>7</td><td>CS107</td><td>Database Systems</td><td>8</td><td>4</td></tr>
+        <tr><td>8</td><td>CS108</td><td>Operating Systems</td><td>7</td><td>3</td></tr>
+        <tr><td>9</td><td>CS109</td><td>Computer Networks</td><td>9</td><td>3</td></tr>
+        <tr><td>10</td><td>CS110</td><td>Cybersecurity</td><td>8</td><td>3</td></tr>
+    </table>
+    <p id="sgpa"></p>
+    <p id="cgpa"></p>
+</section>
+
+<script>
+const questions = [
+    {q:"Which of the following is the correct approach to fill missing values in case of categorical variable?", options:["Mean","Median","Mode","None of the above"], answer:"Mode"},
+    {q:"Of the following set of statements, which of them can be used to extract the column Type as a separate dataframe?", options:["df_cars[['Type']]","df_cars.iloc[:, 1]","df_cars.loc[:, ['Type']]","None of the above"], answer:"df_cars[['Type']]"},
+    {q:"The method df_cars.describe() will give description of which of the following column?", options:["Car name","Brand","Price (in lakhs)","All of the above"], answer:"All of the above"},
+    {q:"Which pandas function is used to stack the dataframes vertically?", options:["pd.merge()","pd.concat()","join()","None of the above"], answer:"pd.concat()"},
+    {q:"Which of the following are libraries in Python?", options:["Pandas","Matplotlib","NumPy","All of the above"], answer:"All of the above"},
+    {q:"Which of the following variable have null values?", options:["ID","Company","Review Date","Rating"], answer:"Rating"},
+    {q:"Which of the following countries have maximum locations of cocoa manufacturing companies?", options:["U.K.","U.S.A.","Canada","France"], answer:"U.S.A."},
+    {q:"After checking the data summary, which feature requires a data conversion considering the data values held?", options:["Rating","Review date","Company","Bean origin"], answer:"Cocoa percent"},
+    {q:"What is the maximum rating of chocolates?", options:["1.00","5.00","3.18","4.00"], answer:"5.00"},
+    {q:"What will be the output of the following code? import numpy as np B = [True, 2, 3.0, np.NaN, 'text'] [type(i) for i in B]", options:["[bool, int, float, float, str]","[str, int, float, float, str]","[bool, int, float, int, str]","[bool, int, int, float, str]"], answer:"[bool, int, float, float, str]"},
+    {q:"What does df.info() provide?", options:["Summary of the DataFrame, including the number of non-null entries.","The first 5 rows of the DataFrame","The data types of the columns","The correlation matrix of the DataFrame"], answer:"Summary of the DataFrame, including the number of non-null entries."},
+    {q:"What will be the output of: import numpy as np; arr = np.array([1, 2, 3, 4, 5]); print(arr[::2])", options:["[1, 2]","[1, 3, 5]","[1, 2, 3, 4, 5]","[5, 4, 3, 2, 1]"], answer:"[1, 3, 5]"}
+];
+
+function showPage(pageId) {
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+}
+
+function loginUser() {
+    // Clear previous error messages
+    document.getElementById("studentLoginError").innerText = "";
+    document.getElementById("adminLoginError").innerText = "";
+
+    const studentLogin = document.getElementById("studentLogin").value.trim();
+    const adminLogin = document.getElementById("adminLogin").value.trim();
+
+    // If both are empty, show error
+    if (studentLogin === "" && adminLogin === "") {
+        document.getElementById("studentLoginError").innerText = "Please enter Student Login Number or Admin Login Number.";
+        document.getElementById("adminLoginError").innerText = "Please enter Student Login Number or Admin Login Number.";
+        return; // Don't proceed
+    }
+
+    alert("Login successful for: " + (studentLogin || adminLogin));
+}
+
+function registerUser() {
+    alert("Registered successfully: " + document.getElementById("regName").value);
+}
+
+function startTest() {
+    // Clear previous error messages
+    const fields = ["courseCode", "courseName", "duration", "rollNumber", "year", "semester", "regNumber"];
+    let valid = true;
+
+    fields.forEach(id => {
+        document.getElementById(id + "Error").innerText = "";
+    });
+
+    // Check if fields are empty and show error messages
+    fields.forEach(id => {
+        const val = document.getElementById(id).value.trim();
+        if (val === "") {
+            // Create readable field name from id (e.g. courseCode -> Course Code)
+            const label = id.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+            document.getElementById(id + "Error").innerText = "Please enter " + label + ".";
+            valid = false;
+        }
+    });
+
+    if (!valid) return; // Stop if validation failed
+
+    // If validation passed, hide test details and show questions
+    document.getElementById("testDetails").style.display = "none";
+    const container = document.getElementById("questions-container");
+    container.innerHTML = "";
+    questions.forEach((item, index) => {
+        let qDiv = document.createElement("div");
+        qDiv.classList.add("question");
+        qDiv.innerHTML = `<p>${index+1}) ${item.q}</p>`;
+        item.options.forEach(opt => {
+            qDiv.innerHTML += `<label><input type="radio" name="q${index+1}" value="${opt}"> ${opt}</label><br>`;
+        });
+        container.appendChild(qDiv);
+    });
+    document.getElementById("quizForm").style.display = "block";
+}
+
+function checkQuiz() {
+    let score = 0;
+    questions.forEach((item, index) => {
+        let selected = document.querySelector(`input[name="q${index+1}"]:checked`);
+        const qDiv = document.querySelectorAll(".question")[index];
+        if (selected) {
+            if (selected.value === item.answer) {
+                score++;
+                qDiv.classList.add("correct");
+            } else {
+                qDiv.classList.add("wrong");
+            }
+        } else {
+            qDiv.classList.add("wrong");
+        }
+    });
+    document.getElementById("quizResult").innerText = `You scored ${score} / ${questions.length}`;
+}
+
+function showResult() {
+    // Clear previous error message
+    document.getElementById("rollInputError").innerText = "";
+    const rollNumber = document.getElementById("rollInput").value.trim();
+
+    if (rollNumber === "") {
+        document.getElementById("rollInputError").innerText = "Please enter Roll Number.";
+        return; // Don't proceed
+    }
+
+    // Show result table and GPA info
+    document.getElementById("resultTable").style.display = "table";
+    document.getElementById("sgpa").innerText = "SGPA: 8.5";
+    document.getElementById("cgpa").innerText = "CGPA: 8.2";
+}
+</script>
+
+</body>
+</html>
